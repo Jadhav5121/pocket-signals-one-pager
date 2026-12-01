@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pocket Signals — Futuristic Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Hanken+Grotesk:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#05080A;--panel:rgba(255,255,255,.035);--line:rgba(120,255,200,.14);--ink:#E9F7F1;--soft:#8FA59B;--faint:#55655D;--neon:#3BF5B0;--neon2:#1FB27F;--glow:rgba(59,245,176,.35);--mild:#F5C453;--critical:#FF5C6C;--info:#6BC4FF}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  .mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+  .display{font-family:'Space Grotesk',sans-serif}
+
+  /* ambient */
+  .bg-grid{position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(59,245,176,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(59,245,176,.06) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 20%,#000 30%,transparent 75%);animation:drift 24s linear infinite}
+  @keyframes drift{to{background-position:56px 56px}}
+  .orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;z-index:0;animation:float 14s ease-in-out infinite}
+  .orb.a{width:520px;height:520px;background:#0FA874;top:-160px;left:-120px}
+  .orb.b{width:460px;height:460px;background:#1F6FB2;top:30%;right:-180px;animation-delay:-5s}
+  .orb.c{width:380px;height:380px;background:#3BF5B0;bottom:-120px;left:30%;animation-delay:-9s;opacity:.25}
+  @keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.08)}}
+
+  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 28px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(5,8,10,.55);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+  .brand{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px}
+  .logo{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--neon),var(--neon2));color:#03120D;font-family:'IBM Plex Mono',monospace;font-weight:500;box-shadow:0 0 24px var(--glow);animation:pulse 3s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 18px var(--glow)}50%{box-shadow:0 0 34px var(--glow)}}
+  .links{display:flex;gap:28px;color:var(--soft);font-size:14px}
+  .links a{color:inherit;text-decoration:none;position:relative;transition:color .3s}
+  .links a:hover{color:var(--neon)}
+  .links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--neon);transition:width .3s}
+  .links a:hover::after{width:100%}
+  .live{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--neon);font-family:'IBM Plex Mono',monospace;border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+  .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 10px var(--neon);animation:blink 1.4s infinite}
+  @keyframes blink{50%{opacity:.3}}
+
+  /* hero */
+  .hero{padding:90px 0 70px;display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+  .tag{display:inline-flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--neon);border:1px solid var(--line);background:rgba(59,245,176,.06);padding:7px 14px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
+  h1{font-family:'Space Grotesk',sans-serif;font-size:62px;line-height:1.04;letter-spacing:-.035em;margin:24px 0 22px;font-weight:700}
+  .grad{background:linear-gradient(90deg,var(--neon),#8BFFD9,#6BC4FF,var(--neon));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+  @keyframes shine{to{background-position:300% 0}}
+  .lead{color:var(--soft);font-size:18px;max-width:540px;line-height:1.65}
+  .cta-row{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .25s,box-shadow .25s,border-color .25s}
+  .btn.primary{background:linear-gradient(135deg,var(--neon),var(--neon2));color:#03120D;box-shadow:0 10px 40px -8px var(--glow)}
+  .btn.primary:hover{transform:translateY(-3px);box-shadow:0 16px 50px -6px var(--glow)}
+  .btn.ghost{color:var(--ink);border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .btn.ghost:hover{border-color:var(--neon);transform:translateY(-3px)}
+
+  /* radar + monitor */
+  .visual{position:relative;height:440px}
+  .radar{position:absolute;inset:0;margin:auto;width:400px;height:400px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+  .radar::before,.radar::after{content:"";position:absolute;border-radius:50%;border:1px dashed rgba(59,245,176,.18)}
+  .radar::before{inset:60px}
+  .radar::after{inset:120px}
+  .sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,rgba(59,245,176,.32) 40deg,transparent 60deg);animation:spin 5s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .core{width:88px;height:88px;border-radius:24px;background:linear-gradient(135deg,var(--neon),var(--neon2));display:grid;place-items:center;font-family:'IBM Plex Mono',monospace;font-size:26px;color:#03120D;font-weight:500;box-shadow:0 0 60px var(--glow);animation:float2 4s ease-in-out infinite}
+  @keyframes float2{50%{transform:translateY(-10px)}}
+  .blip{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--neon);box-shadow:0 0 14px var(--neon);animation:blip 3s ease-out infinite}
+  .blip.b2{background:var(--mild);box-shadow:0 0 14px var(--mild)}
+  .blip.b3{background:var(--critical);box-shadow:0 0 14px var(--critical)}
+  @keyframes blip{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.4);opacity:0}}
+  .monitor{position:absolute;right:-6px;bottom:20px;width:300px;background:rgba(10,18,15,.85);border:1px solid var(--line);border-radius:18px;padding:18px;backdrop-filter:blur(14px);box-shadow:0 30px 80px -20px rgba(0,0,0,.7);animation:rise 1.2s .3s both}
+  @keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+  .monitor h4{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.12em;font-family:'IBM Plex Mono',monospace;margin-bottom:12px}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.03);margin-bottom:8px;font-size:13px}
+  .badge{font-size:10px;font-weight:700;padding:4px 9px;border-radius:999px;font-family:'IBM Plex Mono',monospace;letter-spacing:.05em}
+  .b-intact{background:rgba(59,245,176,.14);color:var(--neon)}
+  .b-watch{background:rgba(245,196,83,.14);color:var(--mild)}
+  .b-flag{background:rgba(255,92,108,.14);color:var(--critical)}
+  .scan{height:2px;background:linear-gradient(90deg,transparent,var(--neon),transparent);margin-top:10px;animation:scan 2.4s linear infinite}
+  @keyframes scan{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:110px}
+  .stat{position:relative;padding:28px;border-radius:20px;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:transform .4s,border-color .4s}
+  .stat:hover{transform:translateY(-6px);border-color:var(--neon)}
+  .stat::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 0%,rgba(59,245,176,.18),transparent 60%);opacity:0;transition:opacity .4s}
+  .stat:hover::before{opacity:1}
+  .n{font-family:'Space Grotesk',sans-serif;font-size:46px;font-weight:700;color:var(--neon);letter-spacing:-.03em}
+  .l{color:var(--soft);font-size:14px;margin-top:6px;line-height:1.45}
+
+  /* sections */
+  section{padding:40px 0 110px}
+  .kicker{font-family:'IBM Plex Mono',monospace;color:var(--neon);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .kicker::before{content:"// "}
+  h2{font-family:'Space Grotesk',sans-serif;font-size:46px;letter-spacing:-.03em;line-height:1.08;margin:14px 0 14px;font-weight:700;max-width:760px}
+  .sub{color:var(--soft);font-size:17px;max-width:620px;line-height:1.6}
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+  .card{position:relative;padding:30px;border-radius:22px;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .4s}
+  .card:hover{transform:translateY(-8px);border-color:rgba(59,245,176,.55);box-shadow:0 30px 60px -25px rgba(59,245,176,.35)}
+  .card::after{content:"";position:absolute;top:-1px;left:-40%;width:40%;height:1px;background:linear-gradient(90deg,transparent,var(--neon),transparent);animation:edge 4.5s linear infinite}
+  .card:nth-child(2)::after{animation-delay:-1.5s}
+  .card:nth-child(3)::after{animation-delay:-3s}
+  @keyframes edge{to{left:120%}}
+  .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(59,245,176,.2),rgba(59,245,176,.02));border:1px solid var(--line);font-family:'IBM Plex Mono',monospace;color:var(--neon);font-size:16px;margin-bottom:22px;transition:transform .5s}
+  .card:hover .ic{transform:rotate(-8deg) scale(1.08)}
+  .card h3{font-family:'Space Grotesk',sans-serif;font-size:21px;margin-bottom:10px;font-weight:700}
+  .card p{color:var(--soft);font-size:15px;line-height:1.6}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px;position:relative}
+  .steps::before{content:"";position:absolute;top:34px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,transparent,var(--neon),transparent);opacity:.5}
+  .step{position:relative;padding:26px;border-radius:20px;background:#070C0B;border:1px solid var(--line)}
+  .step .dot{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#05080A;border:1px solid var(--neon);font-family:'IBM Plex Mono',monospace;color:var(--neon);margin-bottom:18px;box-shadow:0 0 30px -4px var(--glow);position:relative;z-index:1}
+  .step h3{font-family:'Space Grotesk',sans-serif;font-size:20px;margin-bottom:8px}
+  .step p{color:var(--soft);font-size:14px;line-height:1.6}
+
+  .diff{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:50px}
+  .col{padding:32px;border-radius:24px;border:1px solid var(--line);background:var(--panel)}
+  .col.us{background:linear-gradient(160deg,rgba(59,245,176,.12),rgba(59,245,176,.02));border-color:rgba(59,245,176,.5);box-shadow:0 0 80px -30px var(--glow)}
+  .col h3{font-family:'Space Grotesk',sans-serif;font-size:22px;margin-bottom:18px}
+  .col ul{list-style:none;display:flex;flex-direction:column;gap:14px}
+  .col li{display:flex;gap:12px;font-size:15px;color:var(--soft);line-height:1.5}
+  .mk{flex:0 0 24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:1px}
+  .mk.x{background:rgba(255,92,108,.14);color:var(--critical)}
+  .mk.ok{background:rgba(59,245,176,.16);color:var(--neon)}
+  .col.us li{color:var(--ink)}
+
+  .arch{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+  .arch .card ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:10px}
+  .arch .card li{color:var(--soft);font-size:14px;padding-left:18px;position:relative}
+  .arch .card li::before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:2px;background:var(--neon);box-shadow:0 0 8px var(--neon)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+  .chip{font-family:'IBM Plex Mono',monospace;font-size:12px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:rgba(255,255,255,.02);transition:all .3s}
+  .chip:hover{color:var(--neon);border-color:var(--neon);box-shadow:0 0 20px -6px var(--glow)}
+
+  .cta{margin:40px 0 60px;padding:64px 48px;border-radius:32px;position:relative;overflow:hidden;background:linear-gradient(135deg,#0E3A2C,#05080A 70%);border:1px solid rgba(59,245,176,.4);text-align:center}
+  .cta::before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(59,245,176,.35),transparent 70%);top:-300px;left:50%;transform:translateX(-50%);animation:float 10s ease-in-out infinite}
+  .cta h2{margin:0 auto 14px;font-size:44px;position:relative}
+  .cta p{color:var(--soft);font-size:17px;position:relative;margin-bottom:30px}
+  .cta .btn{position:relative}
+
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--faint);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  @media (max-width:960px){
+    h1{font-size:44px}h2{font-size:34px}
+    .hero,.diff{grid-template-columns:1fr}
+    .visual{height:380px}
+    .grid3,.arch{grid-template-columns:1fr}
+    .stats,.steps{grid-template-columns:1fr 1fr}
+    .steps::before{display:none}
+    .links{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+  .feat .ic{font-size:13px;font-weight:600}
+  .askwrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;margin-top:50px;align-items:center}
+  .askpts{list-style:none;display:flex;flex-direction:column;gap:16px}
+  .askpts li{padding-left:22px;position:relative;color:var(--soft);font-size:16px;line-height:1.6;transition:color .3s,transform .3s}
+  .askpts li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:2px;background:var(--neon);box-shadow:0 0 10px var(--neon)}
+  .askpts li:hover{color:var(--ink);transform:translateX(6px)}
+  .chatbox{background:rgba(10,18,15,.85);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
+  .msg{padding:14px 16px;border-radius:14px;font-size:15px;line-height:1.55;margin-bottom:14px;max-width:92%}
+  .msg.user{background:rgba(59,245,176,.12);border:1px solid rgba(59,245,176,.3);margin-left:auto;color:var(--ink)}
+  .msg.bot{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--soft)}
+  .typing{display:block;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--neon);margin-bottom:8px;animation:blink 1.4s infinite}
+  .txt{color:var(--ink)}
+  .cites{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .cites span{font-family:'IBM Plex Mono',monospace;font-size:11px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--neon)}
+  .note{font-size:12px;color:var(--faint);margin-top:10px}
+  @media (max-width:960px){.askwrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><div class="logo">PS</div>Pocket Signals</div>
+    <div class="links"><a href="#what">What we do</a><a href="#ask">Ask AI</a><a href="#how">How it works</a><a href="#why">Why us</a><a href="#arch">Architecture</a></div>
+    <div class="live">SYSTEM ONLINE</div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <span class="tag">● AI investment intelligence · NSE / BSE</span>
+      <h1>Know why you own it.<br><span class="grad">Know when it breaks.</span></h1>
+      <p class="lead">Pocket Signals is an AI investment coach for Indian retail investors. You write down why you bought a stock. Each night the system checks that reason against new filings, results and earnings calls, and tells you when it no longer holds.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#why">Explore the system →</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+    </div>
+
+    <div class="visual">
+      <div class="radar">
+        <div class="sweep"></div>
+        <div class="core">PS</div>
+        <span class="blip" style="top:18%;left:30%"></span>
+        <span class="blip b2" style="top:60%;left:72%;animation-delay:-1s"></span>
+        <span class="blip b3" style="top:74%;left:26%;animation-delay:-2s"></span>
+      </div>
+      <div class="monitor">
+        <h4>Live thesis monitor · example</h4>
+        <div class="row"><span>INFY · revenue growth</span><span class="badge b-watch">WATCH</span></div>
+        <div class="row"><span>HDFCBANK · asset quality</span><span class="badge b-intact">INTACT</span></div>
+        <div class="row"><span>Pledge crossing 75%</span><span class="badge b-flag">FLAG</span></div>
+        <div class="scan"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat reveal"><div class="n mono">Nightly</div><div class="l">monitoring of every holding against its thesis</div></div>
+    <div class="stat reveal"><div class="n mono" data-count="23">0</div><div class="l">annual-report extractors reading filings in depth</div></div>
+    <div class="stat reveal"><div class="n mono" data-count="7">0</div><div class="l">quality gates before any report is released</div></div>
+    <div class="stat reveal"><div class="n mono" data-count="3">0</div><div class="l">report depths: 60-second, 5-minute, full evidence</div></div>
+  </div>
+
+    <section id="what">
+    <div class="reveal"><div class="kicker">Everything in one system</div>
+    <h2>Ask, research, monitor, decide.</h2>
+    <p class="sub">Eleven capabilities that share one data store, so every answer uses the same numbers.</p></div>
+    <div class="grid3 feat">
+      <div class="card reveal"><div class="ic">AI</div><h3>Ask AI</h3><p>Ask about a stock, a market event or a report in plain language. Answers use our stored data and cited web research, and every statement lists the facts it rests on.</p></div>
+      <div class="card reveal"><div class="ic">PF</div><h3>Portfolio Builder</h3><p>Enter an amount, a horizon and a risk level. The Nifty 500 is screened on growth, quality, valuation and momentum, using our stored data, to propose a portfolio.</p></div>
+      <div class="card reveal"><div class="ic">01</div><h3>Thesis Capture &amp; Alerts</h3><p>The reason, conditions and sell triggers are recorded before you buy. Alerts fire when the stated reason breaks, not on a plain price move.</p></div>
+      <div class="card reveal"><div class="ic">BRK</div><h3>Cool-Off Brake</h3><p>In a sharp fall (Nifty down over 3%, or a stock down over 15% in a day), a 24-hour pause is shown before any sell. It prompts, it does not block.</p></div>
+      <div class="card reveal"><div class="ic">CC</div><h3>Concall Reader</h3><p>Reads earnings-call transcripts for management commentary, promises made, questions asked, answers given, tone, and the KPIs and numbers reported.</p></div>
+      <div class="card reveal"><div class="ic">AR</div><h3>Annual Report Reader</h3><p>23 extractors cover the auditor's report, related-party transactions, contingent liabilities, ageing, segments, board report, MD&amp;A, risk factors and BRSR.</p></div>
+      <div class="card reveal"><div class="ic">BS</div><h3>Balance Sheet &amp; Income Statement</h3><p>Dedicated analysis of the balance sheet and income statement, including working capital, debt, ageing, margins and revenue mix.</p></div>
+      <div class="card reveal"><div class="ic">CF</div><h3>Forensic Cash Flow</h3><p>Checks cash conversion against reported profit and flags patterns that can point to earnings quality problems. Margin analysis runs alongside it.</p></div>
+      <div class="card reveal"><div class="ic">GOV</div><h3>Governance</h3><p>Board, management, shareholding, pledges, auditor, litigation and capital-allocation checks, scored with a rule engine.</p></div>
+      <div class="card reveal"><div class="ic">NEWS</div><h3>News Impact</h3><p>Scores how much each news item matters to a specific holding, so the important stories are separated from the noise.</p></div>
+      <div class="card reveal"><div class="ic">MKT</div><h3>Market Context</h3><p>Sector performance, FII and DII flows, macro indicators and scenario analysis, so each holding is read against the wider market.</p></div>
+    </div>
+  </section>
+
+  <section id="ask">
+    <div class="reveal"><div class="kicker">Ask AI</div>
+    <h2>Ask a question. Get an answer you can check.</h2>
+    <p class="sub">Every answer is built from stored facts and cited sources. Each statement names the facts it rests on, and a validator checks every figure against them before the answer is shown.</p></div>
+    <div class="askwrap reveal">
+      <div class="askcol">
+        <ul class="askpts">
+          <li>Answers draw on our stored company data and the rules engine.</li>
+          <li>Live web research is added for news and events, and cited separately.</li>
+          <li>Figures are checked against the facts they cite, so a number that cannot be traced is not shown.</li>
+          <li>Follow-up questions keep the context of the conversation.</li>
+        </ul>
+      </div>
+      <div class="chatbox">
+        <div class="msg user">Is INFY's margin guidance still intact after the latest concall?</div>
+        <div class="msg bot">
+          <span class="typing">Checking the concall transcript and the latest reported margin…</span>
+          <span class="txt">Management reiterated the operating-margin range in the concall. The reported margin for the quarter sits inside that range, so the guidance holds for now.</span>
+          <div class="cites"><span>Concall transcript</span><span>Quarterly results</span><span>Figures validated ✓</span></div>
+          <div class="note">Illustrative example. Your answers come from your own stored data.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="reveal"><div class="kicker">How it works</div>
+    <h2>From raw filings to a clear decision.</h2>
+    <p class="sub">A four-stage pipeline runs in the background.</p></div>
+    <div class="steps">
+      <div class="step reveal"><div class="dot">01</div><h3>Collect</h3><p>Acquisition agents pull announcements, annual reports, transcripts and market data from NSE and BSE.</p></div>
+      <div class="step reveal"><div class="dot">02</div><h3>Read</h3><p>Specialist agents extract structured facts. Each value is checked against its source quote before use.</p></div>
+      <div class="step reveal"><div class="dot">03</div><h3>Score</h3><p>A rule engine applies governance, balance-sheet, income and cash-flow tests. Critical flags cap the score.</p></div>
+      <div class="step reveal"><div class="dot">04</div><h3>Alert</h3><p>The investor gets a 60-second summary, a deeper read, or a personal alert tied to their own thesis.</p></div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="reveal"><div class="kicker">Why we stand out</div>
+    <h2>Most apps show prices. We show whether your reason still holds.</h2></div>
+    <div class="diff">
+      <div class="col reveal">
+        <h3>Typical stock apps</h3>
+        <ul>
+          <li><span class="mk x">✕</span>Price and percentage alerts with no link to why you bought</li>
+          <li><span class="mk x">✕</span>No record of the reasoning behind a decision</li>
+          <li><span class="mk x">✕</span>Headline ratios with no way to check the source</li>
+          <li><span class="mk x">✕</span>Reacts to every move, with no pause before a sell</li>
+        </ul>
+      </div>
+      <div class="col us reveal">
+        <h3 style="color:var(--neon)">Pocket Signals</h3>
+        <ul>
+          <li><span class="mk ok">✓</span>Alerts tied to your written thesis and what must stay true</li>
+          <li><span class="mk ok">✓</span>Reason, conditions and sell triggers kept for each holding</li>
+          <li><span class="mk ok">✓</span>Every claim traced to the page of the source filing</li>
+          <li><span class="mk ok">✓</span>Cool-off prompt during a sharp fall, before any sell</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="arch" style="padding-top:0">
+    <div class="reveal"><div class="kicker">Architecture</div>
+    <h2>Modular, API-first, built to scale.</h2>
+    <p class="sub">Specialist agents share one backend, so new analysis plugs in without a rewrite.</p></div>
+    <div class="arch">
+      <div class="card reveal"><h3>Analysis agents</h3>
+        <ul><li>Governance and management analysis</li><li>Balance sheet and income statement</li><li>Forensic cash-flow and margin analysis</li><li>Annual report and concall reader</li></ul></div>
+      <div class="card reveal"><h3>Platform</h3>
+        <ul><li>Versioned REST API (FastAPI)</li><li>Next.js web terminal for research</li><li>Flutter mobile app for alerts</li><li>Nightly jobs via Celery, Postgres storage</li></ul></div>
+      <div class="card reveal"><h3>Trust and hosting</h3>
+        <ul><li>Source-verified extraction with page links</li><li>Phone OTP and Google sign-in (Firebase)</li><li>Hosted in AWS Mumbai</li><li>Razorpay payments with UPI support</li></ul></div>
+    </div>
+    <div class="chips reveal">
+      <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Flutter</span><span class="chip">PostgreSQL</span><span class="chip">Celery</span><span class="chip">Firebase Auth</span><span class="chip">Razorpay</span><span class="chip">AWS Mumbai</span>
+    </div>
+  </section>
+
+  <div class="cta reveal">
+    <h2>See it on your portfolio.</h2>
+    <p>We'll walk through a live report on one of your holdings and set up its thesis alerts together.</p>
+    <a class="btn primary" href="#">Book a demo →</a>
+  </div>
+
+  <footer>
+    <span>© 2026 Pocket Signals · Confidential, prepared for the recipient only</span>
+    <span>For research and discipline support. Not personalised investment advice.</span>
+  </footer>
+</main>
+
+<script>
+  // scroll reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // counters
+  const co = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, end = +el.dataset.count, t0 = performance.now(), dur = 1600;
+    const tick = now => { const p = Math.min((now - t0) / dur, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); co.unobserve(el);
+  }), {threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(c => co.observe(c));
+
+  // 3D tilt on hover
+  document.querySelectorAll('.card, .stat').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = `perspective(900px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg) translateY(-6px)`;
+    });
+    card.addEventListener('mouseleave', () => card.style.transform = '');
+  });
+</script>
+</body>
+</html>
